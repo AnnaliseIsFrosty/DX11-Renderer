@@ -9,9 +9,14 @@ const unsigned int SCREEN_WIDTH = 800;
 const unsigned int SCREEN_HEIGHT = 600;
 
 float vertices[] = {
-	-0.5f, -0.5f, 0.0f,
-	 0.5f, -0.5f, 0.0f,
-	 0.0f,  0.5f, 0.0f
+	 0.5f,  0.5f, 0.0f,		// top right
+	 0.5f, -0.5f, 0.0f,		// bottom right
+	-0.5f, -0.5f, 0.0f,		// bottom left
+	-0.5f,  0.5f, 0.0f		// top left 
+};
+unsigned int indices[] = {  // note that we start from 0!
+	0, 1, 3,				// first triangle
+	1, 2, 3					// second triangle
 };
 
 // Vertex shader source code
@@ -56,17 +61,6 @@ int main() {
 	glViewport(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
 
 	
-	// Vertex buffer
-	unsigned int VBO;
-	glGenBuffers(1, &VBO);
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-
-	// Vertex array object
-	unsigned int VAO;
-	glGenVertexArrays(1, &VAO);
-	glBindVertexArray(VAO);
-	
 	// Vertex Shader
 	unsigned int vertexShader;
 	vertexShader = glCreateShader(GL_VERTEX_SHADER);
@@ -106,13 +100,36 @@ int main() {
 		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
 		std::cout << "ERROR : Shader program linking failed\n" << infoLog << std::endl;
 	}
-	
+
+	glDeleteShader(vertexShader);	// We delete the shaders because we don't need them
+	glDeleteShader(fragmentShader);	//after linking them into the program object
+
+
+	// Flowchart : Bind the vertex array object -> bind and set vertex buffers -> configure vertex attributes
+	// Vertex array object
+	unsigned int VAO;
+	glGenVertexArrays(1, &VAO);
+	glBindVertexArray(VAO);
+
+	// Vertex buffer
+	unsigned int VBO;
+	glGenBuffers(1, &VBO);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+	// Element buffer (for indices)
+	unsigned int EBO;
+	glGenBuffers(1, &EBO);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+
 	// Tells the gpu how to process the vertex data from VRAM
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 3, (void*)0);
 	glEnableVertexAttribArray(0);
 
-	glDeleteShader(vertexShader);	// We delete the shaders because we don't need them
-	glDeleteShader(fragmentShader);	//after linking them into the program object
+	// We can safely unbind VBO now that vertex attributes have been configured
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	// Supposedly we generally don't unbind VAOs and EBOs unless necessary so I won't do that
 
 	// Render loop
 	while (!glfwWindowShouldClose(window)) {
@@ -122,13 +139,19 @@ int main() {
 		// Rendering
 		glClearColor(0.3f, 0.7f, 1.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
+		
 		glUseProgram(shaderProgram);
 		glBindVertexArray(VAO);
-		glDrawArrays(GL_TRIANGLES, 0, 3);
+		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 	}
+
+	glDeleteVertexArrays(1, &VAO);
+	glDeleteBuffers(1, &VBO);
+	glDeleteBuffers(1, &EBO);
+	glDeleteProgram(shaderProgram);
 
 	glfwTerminate();
 	return 0;
