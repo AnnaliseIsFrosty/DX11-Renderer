@@ -62,6 +62,10 @@ int main() {
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
+	// Vertex array object
+	unsigned int VAO;
+	glGenVertexArrays(1, &VAO);
+	glBindVertexArray(VAO);
 	
 	// Vertex Shader
 	unsigned int vertexShader;
@@ -107,7 +111,6 @@ int main() {
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 3, (void*)0);
 	glEnableVertexAttribArray(0);
 
-	glUseProgram(shaderProgram);
 	glDeleteShader(vertexShader);	// We delete the shaders because we don't need them
 	glDeleteShader(fragmentShader);	//after linking them into the program object
 
@@ -119,7 +122,9 @@ int main() {
 		// Rendering
 		glClearColor(0.3f, 0.7f, 1.f, 1.f);
 		glClear(GL_COLOR_BUFFER_BIT);
-
+		glUseProgram(shaderProgram);
+		glBindVertexArray(VAO);
+		glDrawArrays(GL_TRIANGLES, 0, 3);
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
