@@ -5,10 +5,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{C8E8F22B-EEAB-4972-94BE-EA38FFA1F2EF}|Renderer\\Renderer.vcxproj|C:\\OpenGL-Renderer\\Renderer\\Renderer\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{C8E8F22B-EEAB-4972-94BE-EA38FFA1F2EF}|Renderer\\Renderer.vcxproj|solutionrelative:Renderer\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C8E8F22B-EEAB-4972-94BE-EA38FFA1F2EF}|Renderer\\Renderer.vcxproj|C:\\OpenGL-Renderer\\Renderer\\Renderer\\glad.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{C8E8F22B-EEAB-4972-94BE-EA38FFA1F2EF}|Renderer\\Renderer.vcxproj|solutionrelative:Renderer\\glad.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -21,19 +17,6 @@
           "SelectedChildIndex": 3,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "glad.c",
-              "DocumentMoniker": "C:\\OpenGL-Renderer\\Renderer\\Renderer\\glad.c",
-              "RelativeDocumentMoniker": "Renderer\\glad.c",
-              "ToolTip": "C:\\OpenGL-Renderer\\Renderer\\Renderer\\glad.c",
-              "RelativeToolTip": "Renderer\\glad.c",
-              "ViewState": "AgIAALMEAAAAAAAAAAAkwNYEAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-07-25T13:25:22.465Z",
-              "EditorCaption": ""
-            },
-            {
               "$type": "Bookmark",
               "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
             },
@@ -42,14 +25,18 @@
               "Name": "ST:2:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "main.cpp",
               "DocumentMoniker": "C:\\OpenGL-Renderer\\Renderer\\Renderer\\main.cpp",
               "RelativeDocumentMoniker": "Renderer\\main.cpp",
-              "ToolTip": "C:\\OpenGL-Renderer\\Renderer\\Renderer\\main.cpp",
-              "RelativeToolTip": "Renderer\\main.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAKAAAAAAAAAA==",
+              "ToolTip": "C:\\OpenGL-Renderer\\Renderer\\Renderer\\main.cpp*",
+              "RelativeToolTip": "Renderer\\main.cpp*",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACoAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-07-25T13:25:01.234Z",
               "EditorCaption": ""
