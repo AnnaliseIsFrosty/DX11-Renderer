@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Renderer/Renderer.vcxproj" />
+  <Project Path="Renderer/Renderer.vcxproj" Id="c8e8f22b-eeab-4972-94be-ea38ffa1f2ef" />
 </Solution>
